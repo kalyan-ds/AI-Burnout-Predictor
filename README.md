@@ -1,10 +1,11 @@
 # 🧠 AI Student Burnout Risk Predictor
 
-## 📌 Project Overview
+## Research question
 
-This project aims to predict high burnout risk among students using machine learning techniques and mental health indicators.
+Can study habits, sleep and other survey features distinguish students with different burnout labels? This exploratory classification project compares three models on a student mental health dataset.
 
-The system analyzes student behavior patterns such as sleep, study time, stress levels, and lifestyle factors to identify students at risk of burnout.
+> **Main finding**  
+> The reported ROC-AUC of approximately 0.50 indicates chance-level ranking. The reported 66% accuracy alone does not establish useful predictive performance. This experiment should not guide decisions about individual students.
 
 ---
 
@@ -67,14 +68,9 @@ Key evaluation results:
 
 ---
 
-## 🔍 Key Insights
+## How to interpret the results
 
-During development, several challenges were identified:
-
-- Class imbalance affected prediction quality  
-- Feature engineering significantly improved model learning  
-- Multiple algorithms were tested to compare performance  
-- Threshold tuning improved recall performance  
+A model can achieve high accuracy on an imbalanced dataset by predicting the majority class. Compare each model against that baseline on the same split. Report the number of positive examples, precision and recall alongside accuracy.
 
 ---
 
@@ -91,12 +87,9 @@ These files allow future prediction without retraining.
 
 ## 🚀 Future Improvements
 
-Planned upgrades:
-
-- Use more advanced feature engineering  
-- Add real-time prediction interface  
-- Build web application using Streamlit  
-- Improve prediction accuracy using deep learning  
+1. Document dataset provenance, class counts and the rule used to define the target.
+2. Split before preprocessing and apply SMOTE only inside training folds.
+3. Select thresholds on validation data and evaluate once on the held-out test set.
 
 ---
 
