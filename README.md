@@ -1,100 +1,31 @@
-# 🧠 AI Student Burnout Risk Predictor
+# Student burnout labels · classification exercise
 
-## Research question
+[Evaluation notebook](burnout_model.ipynb) · [Sample data](burnout_dataset.xls) · [Original notebook](https://github.com/kalyan-ds/AI-Burnout-Predictor/blob/16901a208508bb9f4d8d0919134a34e704d4a0b4/burnout_model.ipynb)
 
-Can study habits, sleep and other survey features distinguish students with different burnout labels? This exploratory classification project compares three models on a student mental health dataset.
+This exercise demonstrates how to compare a classifier with a simple baseline using a tiny hand-created dataset. It cannot establish burnout risk for individual students.
 
-> **Main finding**  
-> The reported ROC-AUC of approximately 0.50 indicates chance-level ranking. The reported 66% accuracy alone does not establish useful predictive performance. This experiment should not guide decisions about individual students.
+## What the data shows
 
----
+The file contains 10 rows and eight distinct combinations of study hours, sleep hours and screen time. Screen time exactly duplicates study hours, so the model uses only study and sleep hours. All five positive examples have five or more study hours. All three negative examples have four or fewer. That simple separation explains why a perfect score here offers little evidence of generalization.
 
-## 📊 Dataset Details
+## Evaluation
 
-- Dataset: Student Mental Health Dataset  
-- Total Records: 150,000+  
-- Features: 25+  
-- Target Variable: Burnout Level  
+After removing duplicates, three stratified folds (seed 42) give each example one out-of-fold prediction. The logistic regression pipeline fits its scaler inside each training fold.
 
-Key features include:
+| Method | Correct predictions | False positives | False negatives |
+| --- | ---: | ---: | ---: |
+| Majority label | 5 of 8 | 3 | 0 |
+| Logistic regression | 8 of 8 | 0 | 0 |
 
-- Daily Study Hours  
-- Sleep Hours  
-- Screen Time  
-- Anxiety Score  
-- Depression Score  
-- Academic Pressure  
-- Attendance Percentage  
-- CGPA  
+The earlier README described a larger survey and performance figures that cannot be reproduced from this repository. These results cover only the sample file.
 
----
+## Reproduce
 
-## 🛠 Technologies Used
+```bash
+python -m pip install notebook pandas scikit-learn==1.8.0
+jupyter notebook burnout_model.ipynb
+```
 
-- Python  
-- Pandas  
-- NumPy  
-- Scikit-learn  
-- Matplotlib  
-- Imbalanced-learn (SMOTE)  
-- Joblib  
+Run the notebook from the repository root. Despite its extension, the sample file contains comma-separated text. The notebook trains fresh models and leaves the original saved model untouched.
 
----
-
-## ⚙️ Machine Learning Workflow
-
-The following steps were performed:
-
-1. Data Cleaning  
-2. Feature Engineering  
-3. Handling Class Imbalance using SMOTE  
-4. Model Training using:
-   - Logistic Regression  
-   - Random Forest  
-   - Gradient Boosting  
-5. Threshold Optimization  
-6. Model Evaluation  
-
----
-
-## 📈 Model Performance
-
-Key evaluation results:
-
-- Accuracy: ~66%  
-- ROC-AUC Score: ~0.50  
-- Precision & Recall Analysis performed  
-- Confusion Matrix generated  
-
----
-
-## How to interpret the results
-
-A model can achieve high accuracy on an imbalanced dataset by predicting the majority class. Compare each model against that baseline on the same split. Report the number of positive examples, precision and recall alongside accuracy.
-
----
-
-## 💾 Saved Model Files
-
-The trained model is saved using:
-
-- `burnout_final_model.pkl`
-- `model_features.pkl`
-
-These files allow future prediction without retraining.
-
----
-
-## 🚀 Future Improvements
-
-1. Document dataset provenance, class counts and the rule used to define the target.
-2. Split before preprocessing and apply SMOTE only inside training folds.
-3. Select thresholds on validation data and evaluate once on the held-out test set.
-
----
-
-## 👨‍💻 Author
-
-**Kalyan Reddy**  
-Aspiring AI & Data Science Engineer  
-Passionate about solving real-world problems using AI.
+**Next experiment:** Use a documented dataset with independently measured labels and a separate test cohort before drawing conclusions about predictive performance.
